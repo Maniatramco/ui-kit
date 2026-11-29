@@ -74,10 +74,10 @@
   "devDependencies": {
     "@base-ui/react": "1.9.0",
     "@tailwindcss/vite": "4.3.5",
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.4",
-    "@vitejs/plugin-react": "^5.0.0",
+    "@vitejs/plugin-react": "^6.3.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "lucide-react": "1.83.0",
@@ -86,8 +86,8 @@
     "sonner": "2.0.8",
     "tailwind-merge": "3.7.1",
     "tailwindcss": "4.3.5",
-    "typescript": "^5.9.3",
-    "vite": "^7.0.0",
-    "vitest": "^3.2.0"
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2"
   }
 }
