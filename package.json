@@ -1,0 +1,93 @@
+{
+  "name": "@maniatramco/ui-kit",
+  "version": "0.1.0",
+  "description": "Shared look and building blocks for Maniatramco web apps: colour tokens, themes, React components and page patterns, shipped as TypeScript source.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Maniatramco/ui-kit.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "src",
+    "tokens.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./tokens.json": "./tokens.json",
+    "./components/ui/*": "./src/components/ui/*.tsx",
+    "./page/*": "./src/page/*.tsx",
+    "./theme/theme": "./src/theme/theme.tsx",
+    "./theme/theme-boot.js": "./src/theme/theme-boot.js",
+    "./app/*": "./src/app/*.tsx",
+    "./lib/*": "./src/lib/*.ts",
+    "./styles/*": "./src/styles/*",
+    "./src/*": "./src/*"
+  },
+  "typesVersions": {
+    "*": {
+      "components/ui/*": [
+        "src/components/ui/*.tsx"
+      ],
+      "page/*": [
+        "src/page/*.tsx"
+      ],
+      "theme/theme": [
+        "src/theme/theme.tsx"
+      ],
+      "app/*": [
+        "src/app/*.tsx"
+      ],
+      "lib/*": [
+        "src/lib/*.ts"
+      ]
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "check": "node scripts/check-kit.mjs",
+    "tokens": "node scripts/build-tokens.mjs",
+    "gallery": "vite --config gallery/vite.config.ts",
+    "gallery:build": "vite build --config gallery/vite.config.ts"
+  },
+  "peerDependencies": {
+    "@base-ui/react": "^1.9.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": ">=0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sonner": "^2.0.0",
+    "tailwind-merge": "^3.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "devDependencies": {
+    "@base-ui/react": "1.9.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^5.0.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.83.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "sonner": "2.0.8",
+    "tailwind-merge": "3.7.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.0"
+  }
+}

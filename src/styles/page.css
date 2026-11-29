@@ -1,0 +1,191 @@
+/* Kit page classes (ui-*). Apps use them; apps never restyle them. */
+@layer components {
+  .ui-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-6) var(--space-5);
+  }
+  .ui-page-header__text {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+  .ui-eyebrow {
+    font-size: var(--text-small);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .ui-page-title {
+    margin: 0;
+    font-size: var(--text-page);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    color: var(--text-strong);
+  }
+  .ui-page-description {
+    margin: 0;
+    max-width: 68ch;
+    color: var(--muted-foreground);
+  }
+  .ui-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .ui-card {
+    background: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
+  }
+  .ui-card--interactive {
+    transition: box-shadow 150ms ease, transform 150ms ease;
+  }
+  .ui-card--interactive:hover {
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .ui-panel {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+  }
+  .ui-panel__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .ui-panel__title {
+    margin: 0;
+    font-size: var(--text-section);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--text-strong);
+  }
+  .ui-panel__description {
+    margin: 0;
+    font-size: var(--text-caption);
+    color: var(--muted-foreground);
+  }
+
+  .ui-metric {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--card);
+    border: 1px solid var(--card-border);
+  }
+  .ui-metric__value {
+    font-size: var(--text-page);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-strong);
+  }
+  .ui-metric__label {
+    font-size: var(--text-caption);
+    color: var(--muted-foreground);
+  }
+
+  .ui-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    height: 22px;
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-small);
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--tone-blue-fg);
+    background: var(--tone-blue-bg);
+  }
+  .ui-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: currentColor;
+  }
+  .ui-status[data-tone="success"] { color: var(--tone-emerald-fg); background: var(--tone-emerald-bg); }
+  .ui-status[data-tone="warning"] { color: var(--tone-amber-fg); background: var(--tone-amber-bg); }
+  .ui-status[data-tone="danger"] { color: var(--tone-red-fg); background: var(--tone-red-bg); }
+  .ui-status[data-tone="neutral"] { color: var(--tone-neutral-fg); background: var(--tone-neutral-bg); }
+
+  .ui-progress {
+    height: 6px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: var(--track);
+  }
+  .ui-progress__bar {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--primary);
+    transition: width 200ms ease;
+  }
+  .ui-progress[data-tone="success"] .ui-progress__bar { background: var(--tone-emerald-fg); }
+  .ui-progress[data-tone="warning"] .ui-progress__bar { background: var(--tone-amber-fg); }
+  .ui-progress[data-tone="danger"] .ui-progress__bar { background: var(--tone-red-fg); }
+
+  .ui-page-state {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+    padding: var(--space-8) var(--space-5);
+    text-align: center;
+    color: var(--muted-foreground);
+  }
+  .ui-page-state__icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-pill);
+    background: var(--muted);
+    color: var(--muted-foreground);
+  }
+  .ui-page-state[data-kind="error"] .ui-page-state__icon {
+    background: var(--tone-red-bg);
+    color: var(--tone-red-fg);
+  }
+  .ui-page-state[data-kind="partial"] .ui-page-state__icon {
+    background: var(--tone-amber-bg);
+    color: var(--tone-amber-fg);
+  }
+  .ui-page-state__title {
+    margin: 0;
+    font-size: var(--text-subheading);
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .ui-page-state__message {
+    margin: 0;
+    max-width: 52ch;
+  }
+
+  .ui-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    background: var(--card);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-card--interactive,
+    .ui-progress__bar {
+      transition: none;
+    }
+  }
+}

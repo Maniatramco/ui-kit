@@ -1,0 +1,8 @@
+/* Everything at once, for an app that uses Tailwind only through the kit:
+   @import "@maniatramco/ui-kit/styles/index.css";
+   An app that already imports Tailwind imports theme.css, base.css and page.css itself instead. */
+@import "tailwindcss";
+@import "./theme.css";
+@import "./base.css";
+@import "./page.css";
+@source "../";
